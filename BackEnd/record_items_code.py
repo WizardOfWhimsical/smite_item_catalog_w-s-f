@@ -33,6 +33,8 @@ try:
 except Exception as e:
   print(e)
   print("^^^^This went wrong with the save")
+finally:
+  file.close()
 
 # update_list(fake_item)
 
