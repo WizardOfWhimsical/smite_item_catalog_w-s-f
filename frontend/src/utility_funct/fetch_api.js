@@ -10,9 +10,10 @@ export async function get_items() {
     const data = await response.json();
     return data;
   } catch (error) {
-    return { message: error.message };
+    return [{ message: error.message }];
   }
 }
+
 export async function post_item(item) {
   try {
     const response = await fetch(BASE_URL, {
@@ -28,6 +29,6 @@ export async function post_item(item) {
     const data = await response.json();
     return data;
   } catch (error) {
-    return { message: error.message };
+    return [{ message: error.message }];
   }
 }
