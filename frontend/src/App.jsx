@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { get_items, post_item } from "#fetch_helpers";
+import CatalogForm from "./components/CatalogForm";
 import "./App.css";
 
 const new_item = {
@@ -41,13 +42,19 @@ function App() {
     console.log("Incomming Catalog...");
     console.log(test);
   }
+
+  function recordInputs(changes) {
+    console.log("changes from form hitting");
+    console.log(changes);
+  }
   return (
-    <>
+    <div style={{ margin: "50px auto" }}>
+      <CatalogForm onChange={recordInputs} />
       <h1>Checking Console</h1>
       <button type="button" onClick={check}>
         check
       </button>
-    </>
+    </div>
   );
 }
 
