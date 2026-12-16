@@ -1,27 +1,52 @@
 import { useState, useEffect } from "react";
+import { get_items, post_item } from "#fetch_helpers";
 import "./App.css";
 
-const connectionString = "/v1/api/py_backend";
+const new_item = {
+  id: "uuidNotSame",
+  cost: "items_cost_is_int",
+  name: "Rage",
+  stats: {
+    strength: 30,
+    critical_hit: "20%",
+  },
+  effect: {
+    type: "stack",
+    description:
+      "5/god kill 1/assist or jungle boss. 1 stack = 2%% crit | 3 strength. At 10 stacks Rage evolves 15%% to crit and 35 to strength",
+  },
+};
 
 function App() {
-  const [test, setTest] = useState("");
+  const [test, setTest] = useState([]);
+  //   const [newItem, setNewItem] = useState(new_item);
 
   useEffect(() => {
     async function get_fetch() {
-      const resp = await fetch(connectionString);
-      if (!resp.ok) {
-        console.log("data not ok");
-      }
-      const data = await resp.json();
-      console.log("data", data.message);
-      setTest(data.message);
+      const data = await get_items();
+      setTest(data);
     }
-    get_fetch();
-  }, [test]);
 
+    get_fetch();
+  }, []);
+
+  async function check() {
+    console.log("sending...");
+    const added_item = await post_item(new_item);
+
+    console.log(added_item);
+    console.log("Finished");
+
+    console.log("--------------------");
+    console.log("Incomming Catalog...");
+    console.log(test);
+  }
   return (
     <>
-      <h1>{test}</h1>
+      <h1>Checking Console</h1>
+      <button type="button" onClick={check}>
+        check
+      </button>
     </>
   );
 }

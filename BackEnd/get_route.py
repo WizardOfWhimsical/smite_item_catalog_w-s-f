@@ -1,17 +1,25 @@
 import json
+import sys
+from pathlib import Path
 
-my_dict = {"message": "Hello World"}
-print(json.dumps(my_dict))
+# append
+# this opens reads data to a varailable then new dict added to the end
+# of the list so that we can write the data back to the file
 
+file_path = Path(__file__).parent / "file.json"
 
+def read_smite_items():
+  try:
+    with open(file_path, "r") as file:
+      current_data = json.load(file)
+    # this is what is read as the json object by the frontend
+      print(json.dumps(current_data, indent=4))
+  except Exception as e:
+    print(json.dumps([{"message":"post failed to save", "details":f"{e}"}], indent=4))
+  finally:
+    file.close()
 
-
-
-
-
-
-
-
+read_smite_items()
 
 # Flag  Action
 # "w"   Write (creates or overwrites).
@@ -43,8 +51,8 @@ print(json.dumps(my_dict))
 #     json.dump(data, file)
 
 # # append
-# with open("data.json", "a") as file:
-#     json.dump(data, file)
+# with open("data.json", "a+") as file:
+#     json.dump(data, file, indent=4)
 
 # # read
 # with open("data.json", "r") as file:
