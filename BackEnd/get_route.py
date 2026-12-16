@@ -1,53 +1,25 @@
 import json
+import sys
 from pathlib import Path
-
-# my_dict = {"message": "Hello World"}
-# print(json.dumps(my_dict))
-
-fake_item = {
-  "id": "uuid",
-  "cost": "items_cost_is_int",
-  "name": "Rage",
-  "stats":{"strength": 30, "critical_hit": "20%"},
-  "effect":{"type":"stack", "description":"5/god kill 1/assist or jungle boss. 1 stack = 2%% crit | 3 strength. At 10 stacks Rage evolves 15%% to crit and 35 to strength"}
-}
 
 # append
 # this opens reads data to a varailable then new dict added to the end
 # of the list so that we can write the data back to the file
 
 file_path = Path(__file__).parent / "file.json"
-# def write_to_list(item):
-try:
-  with open(file_path, "r+") as file:
-    current_data = json.load(file)
 
-    for item in current_data:
-      if item["id"] == fake_item["id"]:
-        raise ValueError("Items exists already")
+def read_smite_items():
+  try:
+    with open(file_path, "r") as file:
+      current_data = json.load(file)
+    # this is what is read as the json object by the frontend
+      print(json.dumps(current_data, indent=4))
+  except Exception as e:
+    print(json.dumps([{"message":"post failed to save", "details":f"{e}"}], indent=4))
+  finally:
+    file.close()
 
-    current_data.append(fake_item)
-    file.seek(0)
-    file.truncate()
-    json.dump(current_data, file, indent=4)
-except Exception as e:
-  print(e)
-  print("^^^^This went wrong with the save")
-finally:
-  file.close()
-
-# update_list(fake_item)
-
-# with open("data.json", "a+") as file:
-#     json.dump(item, file, indent=4)
-
-
-
-
-
-
-
-
+read_smite_items()
 
 # Flag  Action
 # "w"   Write (creates or overwrites).
