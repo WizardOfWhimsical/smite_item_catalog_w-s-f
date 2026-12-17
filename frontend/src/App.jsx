@@ -43,13 +43,28 @@ function App() {
     console.log(test);
   }
 
-  function recordInputs(changes) {
+  function updateName(nameChanges) {
     console.log("changes from form hitting");
-    console.log(changes);
+    console.log(nameChanges);
+  }
+
+  function updateStats(statChanges) {
+    console.log("stats from form hitting");
+    console.log(statChanges);
+  }
+
+  function updatePassive(passiveChanges) {
+    console.log("passives from form hitting");
+    console.log(passiveChanges);
   }
   return (
     <div style={{ margin: "50px auto" }}>
-      <CatalogForm onChange={recordInputs} />
+      <CatalogForm
+        onUpdateName={updateName}
+        onUpdateStats={updateStats}
+        onUpdatePassive={updatePassive}
+      />
+
       <h1>Checking Console</h1>
       <button type="button" onClick={check}>
         check
