@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { get_items, post_item } from "#fetch_helpers";
 import CatalogForm from "./components/CatalogForm";
+import Button from "./components/Button";
 
 const new_item = {
   id: "uuidNotSame",
@@ -42,32 +43,39 @@ function App() {
     console.log(test);
   }
 
-  function updateName(nameChanges) {
-    console.log("changes from form hitting");
-    console.log(nameChanges);
+  //   function updateName(nameChanges) {
+  //     console.log("changes from form hitting");
+  //     console.log(nameChanges);
+  //   }
+
+  //   function updateStats(statChanges) {
+  //     console.log("stats from form hitting");
+  //     console.log(statChanges);
+  //   }
+
+  //   function updatePassive(passiveChanges) {
+  //     console.log("passives from form hitting");
+  //     console.log(passiveChanges);
+  //   }
+  function createItem(item) {
+    console.log("we are seeing");
+    console.log(item);
   }
 
-  function updateStats(statChanges) {
-    console.log("stats from form hitting");
-    console.log(statChanges);
-  }
-
-  function updatePassive(passiveChanges) {
-    console.log("passives from form hitting");
-    console.log(passiveChanges);
-  }
   return (
-    <div style={{ margin: "50px auto" }}>
+    <div className="flex flex-col justify-between gap-3 my-2">
       <CatalogForm
-        onUpdateName={updateName}
-        onUpdateStats={updateStats}
-        onUpdatePassive={updatePassive}
+        // onUpdateName={updateName}
+        // onUpdateStats={updateStats}
+        // onUpdatePassive={updatePassive}
+        onCreateItem={createItem}
       />
-
-      <h1>Checking Console</h1>
-      <button type="button" onClick={check}>
-        check
-      </button>
+      <div className="flex my-auto gap-2 item-end">
+        <h1 className="my-auto">Checking Console</h1>
+        <Button type="button" onClick={check}>
+          check
+        </Button>
+      </div>
     </div>
   );
 }
