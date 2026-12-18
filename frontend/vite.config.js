@@ -1,12 +1,16 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { execFileSync } from "child_process";
+import tailwindcss from "tailwindcss/vite";
+
 const get_url = "../BackEnd/get_route.py";
 const post_url = "../BackEnd/post_route.py";
 // https://vite.dev/config/
+
 export default defineConfig({
   plugins: [
     react(),
+    tailwindcss(),
     {
       name: "python-bridge",
       configureServer(server) {
