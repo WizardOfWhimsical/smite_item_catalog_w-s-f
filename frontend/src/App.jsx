@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { get_items, post_item } from "#fetch_helpers";
 import CatalogForm from "./components/CatalogForm";
-import "./App.css";
 
 const new_item = {
   id: "uuidNotSame",
