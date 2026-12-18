@@ -12,7 +12,7 @@ export default function UserForm({
   const [stats, setStats] = useState([]);
   const [statName, setStatName] = useState("");
   const [statNumber, setStatNumber] = useState(0);
-  const [passive, setPassive] = useState([]);
+  const [passive] = useState([]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -30,6 +30,9 @@ export default function UserForm({
   function addStats() {
     console.log("stacking stats");
     setStats((p) => [...p, { [statName]: statNumber }]);
+  }
+  function addPassive() {
+    console.log("Hello Kitty");
   }
 
   function onUpdateName(name) {
@@ -50,12 +53,13 @@ export default function UserForm({
       onSubmit={handleSubmit}
     >
       <Input
+        className="flex gap-2"
         selfClear={true}
         onUpdate={onUpdateName}
         placeholder="Enter item name here"
         name="itemName"
       />
-      <div>
+      <div className="flex gap-2">
         <Input
           onUpdate={onUpdateStatName}
           placeholder="Enter stats name"
@@ -72,12 +76,16 @@ export default function UserForm({
         </Button>
       </div>
 
-      <Input
-        // onUpdate={onUpdatePassive}
-        placeholder="Enter items passive skills"
-        name="passive"
-      />
-
+      <div className="flex justify-between">
+        <Input
+          // onUpdate={onUpdatePassive}
+          placeholder="Enter items passive skills"
+          name="passive"
+        />
+        <Button type="button" onClick={addPassive}>
+          +
+        </Button>
+      </div>
       <Button type="submit">Submit</Button>
     </form>
   );
