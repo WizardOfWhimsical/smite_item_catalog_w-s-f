@@ -63,13 +63,8 @@ function App() {
   }
 
   return (
-    <div className="flex flex-col justify-between gap-3 my-2">
-      <CatalogForm
-        // onUpdateName={updateName}
-        // onUpdateStats={updateStats}
-        // onUpdatePassive={updatePassive}
-        onCreateItem={createItem}
-      />
+    <div className="flex flex-col justify-between items-center gap-3 my-2">
+      <CatalogForm onCreateItem={createItem} />
       <div className="flex my-auto gap-2 item-end">
         <h1 className="my-auto">Checking Console</h1>
         <Button type="button" onClick={check}>
