@@ -8,8 +8,8 @@
             "critical_hit": "20%"
         },
         "effect": [{
-            "skillType": "passive",
-            "triggerType":"stack",
+            "type": "passive",
+            "activation":"stack",
             "description": "5/god kill 1/assist or jungle boss. 1 stack = 2%% crit | 3 strength. At 10 stacks Rage evolves 15%% to crit and 35 to strength"
         }]
     }

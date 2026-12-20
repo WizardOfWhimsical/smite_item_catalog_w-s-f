@@ -1,5 +1,7 @@
 import Input from "./Input";
 import Button from "./Button";
+import EffectActivation from "./EffectActivation";
+
 import { useState } from "react";
 
 const NO_OP = () => {};
@@ -8,13 +10,19 @@ export default function UserForm({
   //   onUpdatePassive = NO_OP,
   onCreateItem = NO_OP,
 }) {
+  const [selfClear, setSelfClear] = useState(false);
+
   const [name, setName] = useState("");
+
   const [stats, setStats] = useState([]);
   const [statName, setStatName] = useState("");
   const [statNumber, setStatNumber] = useState(0);
-  //   const [passive] = useState([]);
 
-  const [passive, setPassive] = useState({ type: "use", description: "" });
+  const [passive, setPassive] = useState({
+    type: "passive",
+    activation: "",
+    description: "",
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,8 +41,11 @@ export default function UserForm({
     console.log("stacking stats");
     setStats((p) => [...p, { [statName]: statNumber }]);
   }
+
   function addPassive() {
     console.log("Hello Kitty");
+    setSelfClear(true);
+    setSelfClear(false);
   }
 
   function onUpdateName(name) {
@@ -48,11 +59,24 @@ export default function UserForm({
   function onUpdateStatNumbers(number) {
     setStatNumber(parseInt(number));
   }
+
   function handlePassiveType(e) {
     setPassive((previous) => ({
       ...previous,
       type: e.target?.value,
     }));
+  }
+
+  function handleDescription(value) {
+    console.log(value);
+    setPassive((previous) => ({
+      ...previous,
+      description: value,
+    }));
+  }
+
+  function handleActivationChange(objValue) {
+    console.log(objValue);
   }
 
   return (
@@ -63,18 +87,20 @@ export default function UserForm({
       <section>
         <Input
           className="flex gap-2"
-          selfClear={true}
+          selfClear={selfClear}
           onUpdate={onUpdateName}
           placeholder="Enter item name here"
           name="itemName"
         />
         <div className="flex gap-2">
           <Input
+            selfClear={selfClear}
             onUpdate={onUpdateStatName}
             placeholder="Enter stats name"
             name="statName"
           />
           <Input
+            selfClear={selfClear}
             onUpdate={onUpdateStatNumbers}
             placeholder="Enter number"
             name="statNumber"
@@ -87,39 +113,43 @@ export default function UserForm({
       </section>
 
       <section>
-        <div className="flex justify-between">
-          <div>
-            <label htmlFor="onUse">
-              On Use
-              <input
-                id="onUse"
-                type="radio"
-                name="passiveType"
-                value="use"
-                checked={passive?.type === "use"}
-                onChange={handlePassiveType}
-              />
-            </label>
-            <label htmlFor="passive">
-              Passive
-              <input
-                id="passive"
-                type="radio"
-                name="passiveType"
-                value="passive"
-                checked={passive?.type === "passive"}
-                onChange={handlePassiveType}
-              />
-            </label>
+        <div className="flex flex-col justify-between">
+          <div className="flex gap-2">
+            <label htmlFor="trigger">Trigger type</label>
+            <input
+              id="trigger"
+              type="radio"
+              name="type"
+              value="trigger"
+              checked={passive?.type === "trigger"}
+              onChange={handlePassiveType}
+            />
+            <label htmlFor="passive">Passive</label>
+            <input
+              id="passive"
+              type="radio"
+              name="type"
+              value="passive"
+              checked={passive?.type === "passive"}
+              onChange={handlePassiveType}
+            />
           </div>
+
           <Input
-            // onUpdate={onUpdatePassive}
-            placeholder="Enter items passive skills"
-            name="passive"
+            onUpdate={handleDescription}
+            placeholder="Enter skill description"
+            name="description"
           />
-          <Button type="button" onClick={addPassive}>
-            +
-          </Button>
+          <div>
+            <EffectActivation
+              handleActivationChange={handleActivationChange}
+              //   alternate={false}
+            />
+
+            <Button type="button" onClick={addPassive}>
+              +
+            </Button>
+          </div>
         </div>
       </section>
       <Button type="submit">Submit</Button>
