@@ -12,7 +12,9 @@ export default function UserForm({
   const [stats, setStats] = useState([]);
   const [statName, setStatName] = useState("");
   const [statNumber, setStatNumber] = useState(0);
-  const [passive] = useState([]);
+  //   const [passive] = useState([]);
+
+  const [passive, setPassive] = useState({ type: "use", description: "" });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -46,46 +48,80 @@ export default function UserForm({
   function onUpdateStatNumbers(number) {
     setStatNumber(parseInt(number));
   }
+  function handlePassiveType(e) {
+    setPassive((previous) => ({
+      ...previous,
+      type: e.target?.value,
+    }));
+  }
 
   return (
     <form
       className="flex flex-col justify-between gap-2"
       onSubmit={handleSubmit}
     >
-      <Input
-        className="flex gap-2"
-        selfClear={true}
-        onUpdate={onUpdateName}
-        placeholder="Enter item name here"
-        name="itemName"
-      />
-      <div className="flex gap-2">
+      <section>
         <Input
-          onUpdate={onUpdateStatName}
-          placeholder="Enter stats name"
-          name="statName"
+          className="flex gap-2"
+          selfClear={true}
+          onUpdate={onUpdateName}
+          placeholder="Enter item name here"
+          name="itemName"
         />
-        <Input
-          onUpdate={onUpdateStatNumbers}
-          placeholder="Enter number"
-          name="statNumber"
-          type="number"
-        />
-        <Button type="button" onClick={addStats}>
-          +
-        </Button>
-      </div>
+        <div className="flex gap-2">
+          <Input
+            onUpdate={onUpdateStatName}
+            placeholder="Enter stats name"
+            name="statName"
+          />
+          <Input
+            onUpdate={onUpdateStatNumbers}
+            placeholder="Enter number"
+            name="statNumber"
+            type="number"
+          />
+          <Button type="button" onClick={addStats}>
+            +
+          </Button>
+        </div>
+      </section>
 
-      <div className="flex justify-between">
-        <Input
-          // onUpdate={onUpdatePassive}
-          placeholder="Enter items passive skills"
-          name="passive"
-        />
-        <Button type="button" onClick={addPassive}>
-          +
-        </Button>
-      </div>
+      <section>
+        <div className="flex justify-between">
+          <div>
+            <label htmlFor="onUse">
+              On Use
+              <input
+                id="onUse"
+                type="radio"
+                name="passiveType"
+                value="use"
+                checked={passive?.type === "use"}
+                onChange={handlePassiveType}
+              />
+            </label>
+            <label htmlFor="passive">
+              Passive
+              <input
+                id="passive"
+                type="radio"
+                name="passiveType"
+                value="passive"
+                checked={passive?.type === "passive"}
+                onChange={handlePassiveType}
+              />
+            </label>
+          </div>
+          <Input
+            // onUpdate={onUpdatePassive}
+            placeholder="Enter items passive skills"
+            name="passive"
+          />
+          <Button type="button" onClick={addPassive}>
+            +
+          </Button>
+        </div>
+      </section>
       <Button type="submit">Submit</Button>
     </form>
   );
