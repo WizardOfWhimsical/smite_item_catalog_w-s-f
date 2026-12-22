@@ -20,7 +20,6 @@ const new_item = {
 
 function App() {
   const [test, setTest] = useState([]);
-  //   const [newItem, setNewItem] = useState(new_item);
 
   useEffect(() => {
     async function get_fetch() {
@@ -43,22 +42,8 @@ function App() {
     console.log(test);
   }
 
-  //   function updateName(nameChanges) {
-  //     console.log("changes from form hitting");
-  //     console.log(nameChanges);
-  //   }
-
-  //   function updateStats(statChanges) {
-  //     console.log("stats from form hitting");
-  //     console.log(statChanges);
-  //   }
-
-  //   function updatePassive(passiveChanges) {
-  //     console.log("passives from form hitting");
-  //     console.log(passiveChanges);
-  //   }
   function createItem(item) {
-    console.log("we are seeing");
+    console.log("We are seeing it on App.jsx");
     console.log(item);
   }
 

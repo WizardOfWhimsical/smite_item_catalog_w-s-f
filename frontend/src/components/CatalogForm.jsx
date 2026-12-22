@@ -1,63 +1,52 @@
 import Input from "./Input";
 import Button from "./Button";
 import EffectActivation from "./EffectActivation";
+import Stats from "./Stats";
 
 import { useState } from "react";
 
 const NO_OP = () => {};
-export default function UserForm({
-  //   onUpdateStats = NO_OP,
-  //   onUpdatePassive = NO_OP,
-  onCreateItem = NO_OP,
-}) {
-  const [selfClear, setSelfClear] = useState(false);
-
+export default function UserForm({ onCreateItem = NO_OP }) {
   const [name, setName] = useState("");
+  const [cost, setCost] = useState(0);
 
   const [stats, setStats] = useState([]);
-  const [statName, setStatName] = useState("");
-  const [statNumber, setStatNumber] = useState(0);
 
+  const [effect, setEffect] = useState([]);
   const [passive, setPassive] = useState({
-    type: "passive",
+    type: "trigger",
     activation: "",
     description: "",
   });
+
+  const [alternate, setAlternate] = useState(true);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const submittedData = {
       name,
+      cost,
       stats,
-      passive,
+      effect,
     };
 
-    console.log("Form Submitted:", submittedData);
+    console.log("Form Submitted sending to App.jsx\n", submittedData);
     onCreateItem(submittedData);
   };
-
-  function addStats() {
-    console.log("stacking stats");
-    setStats((p) => [...p, { [statName]: statNumber }]);
-  }
-
-  function addPassive() {
-    console.log("Hello Kitty");
-    setSelfClear(true);
-    setSelfClear(false);
-  }
 
   function onUpdateName(name) {
     console.log(name);
     setName(name);
   }
-  function onUpdateStatName(stat) {
-    console.log(stat);
-    setStatName(stat);
+  function onUpdateCost(cost) {
+    console.log(cost);
+    setCost(cost);
   }
-  function onUpdateStatNumbers(number) {
-    setStatNumber(parseInt(number));
+
+  function handleStats(statsValue) {
+    console.log(statsValue);
+    setStats((p) => [...p, statsValue]);
   }
 
   function handlePassiveType(e) {
@@ -65,18 +54,27 @@ export default function UserForm({
       ...previous,
       type: e.target?.value,
     }));
+    setAlternate(e.target?.value === "passive" ? false : true);
   }
-
   function handleDescription(value) {
-    console.log(value);
+    console.log("--Description", value);
     setPassive((previous) => ({
       ...previous,
       description: value,
     }));
   }
-
   function handleActivationChange(objValue) {
     console.log(objValue);
+    console.log("the one above me");
+    setPassive((previous) => ({
+      ...previous,
+      ...objValue,
+    }));
+  }
+
+  function additionalPassive() {
+    console.log("Hello Kitty");
+    setEffect((p) => [...p, passive]);
   }
 
   return (
@@ -85,37 +83,26 @@ export default function UserForm({
       onSubmit={handleSubmit}
     >
       <section>
-        <Input
-          className="flex gap-2"
-          selfClear={selfClear}
-          onUpdate={onUpdateName}
-          placeholder="Enter item name here"
-          name="itemName"
-        />
         <div className="flex gap-2">
           <Input
-            selfClear={selfClear}
-            onUpdate={onUpdateStatName}
-            placeholder="Enter stats name"
-            name="statName"
+            onUpdate={onUpdateName}
+            placeholder="Enter item name here"
+            name="itemName"
           />
           <Input
-            selfClear={selfClear}
-            onUpdate={onUpdateStatNumbers}
-            placeholder="Enter number"
-            name="statNumber"
+            onUpdate={onUpdateCost}
+            placeholder="Enter item cost here"
+            name="itemCost"
             type="number"
           />
-          <Button type="button" onClick={addStats}>
-            +
-          </Button>
         </div>
+        <Stats handleStats={handleStats} />
       </section>
 
       <section>
         <div className="flex flex-col justify-between">
           <div className="flex gap-2">
-            <label htmlFor="trigger">Trigger type</label>
+            <label htmlFor="trigger">Triggered</label>
             <input
               id="trigger"
               type="radio"
@@ -143,10 +130,10 @@ export default function UserForm({
           <div>
             <EffectActivation
               handleActivationChange={handleActivationChange}
-              //   alternate={false}
+              alternate={alternate}
             />
 
-            <Button type="button" onClick={addPassive}>
+            <Button type="button" onClick={additionalPassive}>
               +
             </Button>
           </div>
