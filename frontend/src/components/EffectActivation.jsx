@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 export default function EffectActivation({
-  alternate = true,
+  alternate = false,
   handleActivationChange,
 }) {
-  const [type, setType] = useState();
+  const [type, setType] = useState(alternate ? "onUse" : "stacks");
 
   return (
     <div className="flex gap-2">
@@ -23,26 +23,30 @@ export default function EffectActivation({
         }}
       />
 
-      <label htmlFor="onHit">On Hit</label>
+      <label htmlFor={alternate ? "onHit" : "heal"}>
+        {alternate ? "On Hit" : "Healing"}
+      </label>
       <input
-        id="onHit"
+        id={alternate ? "onHit" : "heal"}
         type="radio"
         name="activation"
-        value="onHit"
-        checked={type === "onHit"}
+        value={alternate ? "onHit" : "heal"}
+        checked={type === "onHit" || type === "heal"}
         onChange={(e) => {
           setType(e.target.value);
           handleActivationChange({ [e.target?.name]: e.target.value });
         }}
       />
 
-      <label htmlFor="onHit">On Ability Hit</label>
+      <label htmlFor={alternate ? "onAbilityHit" : "antiHeal"}>
+        {alternate ? "On Ability Hit" : "Anti-Heal"}
+      </label>
       <input
-        id="onAbilityHit"
+        id={alternate ? "onAbilityHit" : "antiHeal"}
         type="radio"
         name="activation"
-        value="onAbilityHit"
-        checked={type === "onAbilityHit"}
+        value={alternate ? "onAbilityHit" : "antiHeal"}
+        checked={type === "onAbilityHit" || type === "antiHeal"}
         onChange={(e) => {
           setType(e.target.value);
           handleActivationChange({ [e.target?.name]: e.target.value });
