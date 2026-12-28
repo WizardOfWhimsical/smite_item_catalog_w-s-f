@@ -1,6 +1,6 @@
-import Input from "./Input";
 import Button from "./Button";
 
+import BaseData from "./BaseData";
 import Stats from "./Stats";
 import PassiveStats from "./PassiveStats";
 
@@ -8,8 +8,7 @@ import { useState } from "react";
 
 const NO_OP = () => {};
 export default function UserForm({ onCreateItem = NO_OP }) {
-  const [name, setName] = useState("");
-  const [cost, setCost] = useState(0);
+  const [base, setBase] = useState({});
 
   const [stats, setStats] = useState([]);
 
@@ -19,8 +18,7 @@ export default function UserForm({ onCreateItem = NO_OP }) {
     e.preventDefault();
 
     const submittedData = {
-      name,
-      cost,
+      base,
       stats,
       effect,
     };
@@ -29,13 +27,8 @@ export default function UserForm({ onCreateItem = NO_OP }) {
     onCreateItem(submittedData);
   };
 
-  function onUpdateName(name) {
-    console.log(name);
-    setName(name);
-  }
-  function onUpdateCost(cost) {
-    console.log(cost);
-    setCost(cost);
+  function handleBase(baseData) {
+    setBase(baseData);
   }
 
   function handleStats(statsValue) {
@@ -55,19 +48,7 @@ export default function UserForm({ onCreateItem = NO_OP }) {
       onSubmit={handleSubmit}
     >
       <section>
-        <div className="flex gap-2">
-          <Input
-            onUpdate={onUpdateName}
-            placeholder="Enter item name here"
-            name="itemName"
-          />
-          <Input
-            onUpdate={onUpdateCost}
-            placeholder="Enter item cost here"
-            name="itemCost"
-            type="number"
-          />
-        </div>
+        <BaseData handleBase={handleBase} />
         <Stats handleStats={handleStats} />
       </section>
 
