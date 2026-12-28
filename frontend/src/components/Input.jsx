@@ -1,11 +1,7 @@
 import { useState } from "react";
 
 const NO_OP = () => {};
-export default function Input({
-  //   selfClear = false,
-  onUpdate = NO_OP,
-  ...props
-}) {
+export default function Input({ onUpdate = NO_OP, ...props }) {
   const [item, setItem] = useState("");
 
   return (
@@ -15,8 +11,6 @@ export default function Input({
       {...props}
       onChange={(e) => {
         setItem(e.target.value);
-      }}
-      onBlur={(e) => {
         onUpdate(e.target.value);
       }}
     />
