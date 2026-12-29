@@ -3,8 +3,9 @@ import { useState } from "react";
 export default function EffectActivation({
   alternate = false,
   handleActivationChange,
+  passiveActivationValue,
 }) {
-  const [type, setType] = useState(alternate ? "onUse" : "stacks");
+  const [type, setType] = useState(passiveActivationValue);
 
   return (
     <div className="flex gap-2">
