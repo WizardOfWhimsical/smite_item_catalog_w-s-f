@@ -28,16 +28,19 @@ export default function UserForm({ onCreateItem = NO_OP }) {
   };
 
   function handleBase(baseData) {
+    console.log("passing out of base data componenet");
+    console.log(baseData);
     setBase(baseData);
   }
 
   function handleStats(statsValue) {
+    console.log("passing out and adding passive to list");
     console.log(statsValue);
     setStats((p) => [...p, statsValue]);
   }
 
   function handleEffect(passive) {
-    console.log("out of componenet");
+    console.log("out of passive componenet");
     console.log(passive);
     setEffect((p) => [...p, passive]);
   }
@@ -50,9 +53,6 @@ export default function UserForm({ onCreateItem = NO_OP }) {
       <section>
         <BaseData handleBase={handleBase} />
         <Stats handleStats={handleStats} />
-      </section>
-
-      <section>
         <PassiveStats handleEffect={handleEffect} />
       </section>
       <Button type="submit">Submit</Button>
