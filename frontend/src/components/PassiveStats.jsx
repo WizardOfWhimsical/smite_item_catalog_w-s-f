@@ -4,20 +4,19 @@ import Button from "./Button";
 import EffectActivation from "./EffectActivation";
 
 export default function PassiveStats({ handleEffect = () => {} }) {
+  const [alternate, setAlternate] = useState(true);
   const [passive, setPassive] = useState({
     type: "trigger",
-    activation: "",
+    activation: alternate ? "onUse" : "stacks",
     description: "",
   });
-
-  const [alternate, setAlternate] = useState(true);
 
   function handlePassiveType(e) {
     setPassive((previous) => ({
       ...previous,
       type: e.target?.value,
     }));
-    setAlternate(e.target?.value === "passive" ? false : true);
+    setAlternate((p) => !p);
   }
   function handleDescription(value) {
     console.log("--Description", value);
@@ -27,8 +26,8 @@ export default function PassiveStats({ handleEffect = () => {} }) {
     }));
   }
   function handleActivationChange(objValue) {
-    console.log(objValue);
     console.log("the one above me");
+    console.log(objValue);
     setPassive((previous) => ({
       ...previous,
       ...objValue,
@@ -39,7 +38,7 @@ export default function PassiveStats({ handleEffect = () => {} }) {
     console.log("Passing out passive to store in effect");
     handleEffect(passive);
   }
-
+  // switching the type before hitting the add button takes old state on activation change...
   return (
     <div className="flex flex-col justify-between">
       <div className="flex gap-2">
@@ -71,6 +70,7 @@ export default function PassiveStats({ handleEffect = () => {} }) {
       <div>
         <EffectActivation
           handleActivationChange={handleActivationChange}
+          passiveActivationValue={passive.activation}
           alternate={alternate}
         />
 
