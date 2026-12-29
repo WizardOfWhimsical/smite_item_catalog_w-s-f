@@ -46,16 +46,13 @@ export default function UserForm({ onCreateItem = NO_OP }) {
   }
 
   return (
-    <form
-      className="flex flex-col justify-between gap-2"
-      onSubmit={handleSubmit}
-    >
-      <section>
+    <form className="flex justify-between gap-2" onSubmit={handleSubmit}>
+      <section className="flex flex-col gap-3">
         <BaseData handleBase={handleBase} />
         <Stats handleStats={handleStats} />
         <PassiveStats handleEffect={handleEffect} />
+        <Button type="submit">Submit</Button>
       </section>
-      <Button type="submit">Submit</Button>
     </form>
   );
 }

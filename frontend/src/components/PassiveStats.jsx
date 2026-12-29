@@ -40,7 +40,7 @@ export default function PassiveStats({ handleEffect = () => {} }) {
   }
   // switching the type before hitting the add button takes old state on activation change...
   return (
-    <div className="flex flex-col justify-between">
+    <div className="flex flex-col justify-between gap-3">
       <div className="flex gap-2">
         <label htmlFor="trigger">Triggered</label>
         <input
